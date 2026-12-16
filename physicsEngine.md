@@ -37,7 +37,7 @@ title: Technical Projects
 - **实测性能**　从全员使用完整模型游走到全员使用轻量模型静止，游戏线程耗时由 **37.17 ms 降至 4.98 ms**，降幅约 **86.6%**。
 - **自动化测试**　10 轮完整流程和 30 轮快速状态切换均无超时或状态滞留。
 
-<video width="960" height="540" controls muted playsinline preload="none" poster="/images/prEngine/npc-crowd.jpg" src="/images/prEngine/npc-crowd.mp4" aria-label="UE5 群体调度演示：NPC 集结并在入口前排成蛇形队列">
+<video width="720" height="405" style="display:block; width:100%; max-width:720px; height:auto; aspect-ratio:16/9; margin:1.25em auto" controls muted playsinline preload="none" poster="/images/prEngine/npc-crowd.jpg" src="/images/prEngine/npc-crowd.mp4" aria-label="UE5 群体调度演示：NPC 集结并在入口前排成蛇形队列">
   <a href="/images/prEngine/npc-crowd.mp4">观看 NPC 群体调度演示（MP4）</a>
 </video>
 
@@ -175,7 +175,7 @@ I built a **200-NPC** simulation in UE5 with seven behavior states, including wa
 - **Performance** — Game thread time fell from **37.17 ms to 4.98 ms** (about **86.6%**) as all NPCs switched from wandering with full models to standing still with lightweight proxies.
 - **Automated tests** — Across 10 full cycles and 30 rounds of rapid state changes, no NPC timed out or got stuck in a transition.
 
-<video width="960" height="540" controls muted playsinline preload="none" poster="/images/prEngine/npc-crowd.jpg" src="/images/prEngine/npc-crowd.mp4" aria-label="UE5 crowd demo showing NPCs gathering and forming a winding queue at an entrance">
+<video width="720" height="405" style="display:block; width:100%; max-width:720px; height:auto; aspect-ratio:16/9; margin:1.25em auto" controls muted playsinline preload="none" poster="/images/prEngine/npc-crowd.jpg" src="/images/prEngine/npc-crowd.mp4" aria-label="UE5 crowd demo showing NPCs gathering and forming a winding queue at an entrance">
   <a href="/images/prEngine/npc-crowd.mp4">Watch the NPC crowd demo (MP4)</a>
 </video>
 
