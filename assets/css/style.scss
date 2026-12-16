@@ -136,6 +136,16 @@
   border-radius: 6px;
 }
 .article-wrap img { height: auto; }
+.article-wrap .cloth-demo {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  aspect-ratio: 1;
+  margin: 1.25em auto;
+  border-radius: 6px;
+  background: #202020;
+}
 .article-wrap iframe[src*="player.bilibili.com"] {
   width: 100%;
   height: auto;

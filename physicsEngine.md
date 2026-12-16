@@ -55,6 +55,10 @@ title: Technical Projects
 - 使用空间哈希加速粒子自碰撞检测，通过有符号距离场（SDF）处理布料与外部物体的碰撞。
 - 调整时间步进策略以保持求解稳定，并优化 GPU 原子操作和内存访问。
 
+<video class="cloth-demo" width="960" height="960" controls muted loop playsinline preload="none" poster="/images/prEngine/clothcuda.jpg" src="/images/prEngine/clothcuda.mp4" aria-label="XPBD 布料仿真：布料与球体碰撞，多层布料落在方体上">
+  <a href="/images/prEngine/clothcuda.mp4">查看布料仿真视频（MP4）</a>
+</video>
+
 ## 水滴动力学与曲面仿真
 
 **C++ · 计算几何 · 流体仿真 · 实时渲染**
@@ -173,6 +177,10 @@ I used CUDA to solve cloth constraints in parallel and OpenGL to inspect the sim
 - Used spatial hashing to accelerate particle self-collision detection and signed distance fields (SDFs) for collisions with external objects.
 - Tuned the time-stepping scheme for stability and optimized GPU atomic operations and memory access.
 
+<video class="cloth-demo" width="960" height="960" controls muted loop playsinline preload="none" poster="/images/prEngine/clothcuda.jpg" src="/images/prEngine/clothcuda.mp4" aria-label="XPBD cloth simulation showing contact with a sphere and layers of cloth falling onto a box">
+  <a href="/images/prEngine/clothcuda.mp4">Watch the cloth simulation (MP4)</a>
+</video>
+
 ## Water Droplet Dynamics & Surface Simulation
 
 **C++ · Computational Geometry · Fluid Simulation · Real-Time Rendering**
@@ -241,3 +249,5 @@ The image processing algorithms I developed shipped in a commercial medical imag
 </div>
 
 </div>
+
+<script src="/assets/js/cloth-demo.js" defer></script>
