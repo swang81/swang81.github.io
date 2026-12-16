@@ -181,6 +181,25 @@
   border-radius: 6px;
 }
 
+/* Keep the character studies legible on narrow screens. */
+.article-wrap .shader-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 12px);
+  margin: 1.25em 0;
+}
+.shader-details figure, .shader-details figure p { margin: 0; min-width: 0; }
+.article-wrap .shader-details a { display: block; border: 0; }
+.article-wrap .shader-details img { width: 100%; aspect-ratio: 1; margin: 0; }
+.shader-details figcaption {
+  margin: 8px 0 0;
+  font: 500 clamp(13px, 2vw, 15px)/1.4 system-ui, sans-serif;
+  text-align: center;
+  color: #405b74;
+  counter-increment: none;
+}
+.shader-details figcaption::before { content: none; }
+
 /* Native disclosure for keyboard and touch. */
 #page-toc { display: block; opacity: 1; background: var(--color-bg-light); border-radius: 8px; margin-bottom: 24px; }
 #page-toc:empty { display: none; }
