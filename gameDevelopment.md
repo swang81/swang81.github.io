@@ -12,18 +12,18 @@ title: 游戏开发
 
 ## Halloween: The Game
 
-**Unreal Engine · C++ · 游戏系统 · 性能优化 · 编辑器工具**
+**Unreal Engine 5 · 游戏系统 · 性能优化 · 编辑器工具**
 
 这是一款支持单人和多人模式的恐怖动作游戏。我与海外研发团队协作，参与核心玩法开发和性能优化，并为关卡策划、场景美术和 QA 开发工具。
 
-**游戏系统开发与性能优化**
+### 游戏系统开发与性能优化
 
 - 参与道具收集系统开发，排查涉及 Gameplay Ability System（GAS）、物理碰撞和资源加载的问题。
 - 参与排查和修复游戏内电网系统及后端玩家进度存储中的问题。
 - 使用 Unreal Insights 定位性能瓶颈，优化游戏运行效率。
 - 基于项目现有的目标导向行动规划（GOAP）架构，开展游戏 AI 技术预研并开发玩法原型。
 
-**编辑器与调试工具**
+### 编辑器与调试工具
 
 - 开发 **Actor Palette**，让关卡设计师跨地图浏览和复用 Actor，保留属性和子 Actor 层级，减少重复配置。
 - 开发 **Item Spawn Locator**，支持按 ID 或 Tag 筛选随机道具生成点，在关卡中定位并显示结果。我为核心功能编写了自动化测试。
@@ -41,7 +41,7 @@ title: 游戏开发
 
 在这款 Meta Quest 3/3S 混合现实游戏中，玩家需要在现实空间里移动，躲避密集弹幕。开发中的一项挑战是让大量弹幕同时更新和检测碰撞，同时保持稳定的帧率。
 
-**弹幕性能优化**
+### 弹幕性能优化
 
 - 用 Mass ECS 批量更新弹幕，替代每个 Actor 单独执行 Tick 的方式。
 - 采用 SoA 数据布局，将同类数据连续存放，减少批量更新时的内存访问开销。
@@ -67,7 +67,7 @@ title: 游戏开发
 <img src="/images/gameDev/superhero-irl.webp" alt="Superhero IRL 混合现实对战画面" loading="lazy">
 </div>
 
-**两款 Quest 游戏中的其他个人贡献**
+### 两款 Quest 游戏中的其他个人贡献
 
 - 基于 GAS 开发战斗系统，处理技能调度、多阶段伤害和状态叠加。
 - 在服务器权威架构下同步 VR 姿态、技能状态和战斗事件，通过数据压缩、插值与客户端预测减轻延迟和抖动的影响。
@@ -125,18 +125,18 @@ title: 游戏开发
 
 ## Halloween: The Game
 
-**Unreal Engine · C++ · Gameplay Systems · Performance Optimization · Editor Tools**
+**Unreal Engine 5 · Gameplay Systems · Performance Optimization · Editor Tools**
 
 This horror action game supports single-player and multiplayer modes. I worked with an international team on core gameplay and performance optimization and built tools for level designers, environment artists, and QA.
 
-**Gameplay systems and performance optimization**
+### Gameplay systems and performance optimization
 
 - Contributed to the item collection system and investigated issues involving the Gameplay Ability System (GAS), physics collisions, and asset loading.
 - Helped diagnose and fix issues in the in-game power grid and the backend system that saves player progress.
 - Used Unreal Insights to identify runtime bottlenecks and optimize performance.
 - Explored game AI techniques and built gameplay prototypes using the project's existing Goal-Oriented Action Planning (GOAP) architecture.
 
-**Editor and debugging tools**
+### Editor and debugging tools
 
 - Built **Actor Palette** so designers could browse and reuse Actors across maps without having to recreate their properties or child Actor hierarchies.
 - Developed **Item Spawn Locator** to filter random item spawn points by ID or tag and visualize the results in the level. I also wrote automated tests for the core functionality.
@@ -154,7 +154,7 @@ This horror action game supports single-player and multiplayer modes. I worked w
 
 In this mixed reality game for Meta Quest 3/3S, players physically move around the room to dodge dense projectile patterns. The engineering challenge was to update hundreds of projectiles and check for collisions while maintaining a steady frame rate.
 
-**Projectile performance**
+### Projectile performance
 
 - Replaced per-Actor ticks with batch updates using Mass ECS.
 - Used a structure-of-arrays (SoA) layout to keep similar data contiguous and reduce memory access costs during updates.
@@ -180,7 +180,7 @@ In this mixed reality party game for Meta Quest 3/3S, players use physical movem
 <img src="/images/gameDev/superhero-irl.webp" alt="Superhero IRL Meta Quest MR game screenshot" loading="lazy">
 </div>
 
-**My other contributions across the two Quest titles**
+### My other contributions across the two Quest titles
 
 - Built combat systems with GAS to manage ability activation, multi-stage damage, and stacking status effects.
 - Synchronized VR poses, ability states, and combat events in a server-authoritative architecture. Used data compression, interpolation, and client prediction to reduce the effects of latency and jitter.
