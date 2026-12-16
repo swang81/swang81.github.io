@@ -1,160 +1,243 @@
 ---
 layout: page
 permalink: /physicsEngine/index.html
-title: Tech & Systems
+title: Technical Projects
 ---
 
 <div id="page-toc" class="toc"></div>
 
 <div class="lang-zh" markdown="1">
 
-## XPBD布料模拟Demo
+# AI 与研发工具
 
-这是一个扩展位置基动力学(XPBD)算法，基于CUDA加速的布料模拟的演示项目。支持拉伸、弯曲、固定与长距离约束，并提供粒子自碰撞与SDF碰撞处理。通过OpenGL实时渲染可视化调试。通过 GPU 并行友好的约束求解、稳定的时间步进策略、高效的空间哈希碰撞检测，以及针对原子操作和内存访问的多层优化，实现了高性能、稳定的实时布料模拟。
+## UE DevAgent
+
+**Python · Deep Agents Code · DeepSeek API · Unreal MCP · Agent Skills**
+
+我正在开发一款面向 Unreal Engine 的 AI 研发助手。它要解决的一个具体问题是，当一项玩法同时涉及 C++ 和蓝图时，如何追踪它的实现逻辑？
+
+- 基于 Deep Agents Code 搭建原型，接入 DeepSeek API。
+- 通过 Unreal MCP 和 Agent Skills 获取工程与蓝图信息，辅助分析 C++ 代码和蓝图逻辑。
+
+**原型验证中**。目前重点测试助手能否根据开发者的问题选用合适的工具，找到相关代码和蓝图，并据此解释玩法或排查问题。
+
+<a href="/images/prEngine/ue-devagent.svg" target="_blank" rel="noopener">
+  <img src="/images/prEngine/ue-devagent.svg" width="960" height="540" alt="UE DevAgent 技术栈与应用场景，包括 C++ 和蓝图分析、玩法逻辑理解及问题诊断。点击查看大图。">
+</a>
 
 ---
 
-## 2D 刚体物理引擎
+# 物理引擎与数值仿真
 
-<div align="left">
-	<img src="/images/prEngine/Impulse2D.webp" alt="Impulse 2D physics engine demo screenshot" loading="lazy">
+## Impulse 2D 刚体物理引擎
+
+**C++ · 碰撞检测 · 刚体动力学 · 约束求解**
+
+受 Box2D 启发，我独立开发了 Impulse 2D。项目的重点是让多个相互接触、彼此约束的刚体在长时间仿真中保持稳定。
+
+- 实现宽相和窄相碰撞检测，筛选可能碰撞的物体对，计算接触点并生成接触流形。
+- 模拟刚体的平移和旋转，结合摩擦与恢复系数计算碰撞响应。
+- 用顺序冲量法迭代求解刚体约束，针对复杂约束图调优数值稳定性。
+
+[**在线运行 Impulse 2D →**](https://swang81.github.io/Impuse2DWebDemo/) · [**阅读开发笔记 →**](https://swang81.github.io/DevNotes/)
+
+<div>
+  <img src="/images/prEngine/Impulse2D.webp" alt="Impulse 2D 刚体碰撞与约束仿真" loading="lazy">
 </div>
 
-我开发了一款受 Box2D 启发的自定义 2D 刚体物理引擎，注重物理建模的清晰性与数值稳定性。引擎实现了带线性和角运动的刚体动力学、基于冲量的碰撞解析，以及迭代约束求解。核心功能包括：宽相和窄相碰撞检测、接触流形、恢复系数与摩擦力建模，以及由拉格朗日乘子推导出的序列冲量（Gauss–Seidel）求解器。**Impulse** 2D 物理引擎的技术笔记请见[此处](https://swang81.github.io/DevNotes/)。
+## XPBD 布料仿真
 
-<br>
-您可以点击[此链接](https://swang81.github.io/Impuse2DWebDemo/)直接在浏览器中运行 **Impulse 2D Demo**。
+**CUDA · OpenGL · 扩展位置动力学（XPBD）**
 
----
+我使用 CUDA 并行求解布料约束，通过 OpenGL 实时查看仿真结果，调试布料拉伸、弯曲和碰撞时的表现。
 
-## 水滴动画曲面模型
+- 实现拉伸、弯曲、固定和长距离约束，控制布料的形变。
+- 使用空间哈希加速粒子自碰撞检测，通过有符号距离场（SDF）处理布料与外部物体的碰撞。
+- 调整时间步进策略以保持求解稳定，并优化 GPU 原子操作和内存访问。
 
-<div align="left">
-	<img src="/images/prEngine/droplet.webp" alt="Water droplet surface simulation" loading="lazy">
+## 水滴动力学与曲面仿真
+
+**C++ · 计算几何 · 流体仿真 · 实时渲染**
+
+在博士后研究期间，我参与开发了可变形曲面模型，模拟水滴在不同固体表面上的流动、碰撞与融合。
+
+- 使用隐式曲率流模拟表面张力，通过接触角控制水滴在固体表面的铺展形态。
+- 在水滴变形时调整网格拓扑，保持网格质量，并使用 GPU 实时渲染仿真结果。
+
+研究成果发表于 *IEEE Transactions on Visualization and Computer Graphics*。
+
+[**阅读论文（PDF）**](/mypaper/papers/tvcg.pdf) · [**查看演示视频（MP4，约 57 MB）**](/mypaper/papers/02_WaterDropAnimation.mp4)
+
+<div>
+  <img src="/images/prEngine/droplet.webp" alt="不同表面上的水滴形态与运动" loading="lazy">
 </div>
 
-<iframe title="Water Drop Animation Surface Model Demo" src="//player.bilibili.com/player.html?bvid=BV1rV4y1b7WJ&page=1" loading="lazy" allowfullscreen></iframe>
+<iframe title="Water Drop Animation Surface Model Demo" src="https://player.bilibili.com/player.html?bvid=BV1rV4y1b7WJ&page=1&autoplay=0" loading="lazy" allowfullscreen></iframe>
 
-<br>
-作为博士后研究员，我们提出了一种可变形曲面模型，用于模拟水滴在不同固体表面上的流动行为。在拉格朗日坐标系下，每个时间步利用隐式曲率流算子模拟水的表面张力，利用接触角算子改变水滴在固体表面的形状，并对网格拓扑结构进行优化以提高网格鲁棒性。通过一系列数值实验证明，该方法可以实现实时渲染。成果已发表于 IEEE。
+## 第一性原理量子输运模拟
+
+**电子结构计算 · 数值模拟 · 量子输运**
+
+博士期间，我研究电流如何对磁化方向不同的磁性层施加自旋转移力矩。通过匹配散射区域的电子波函数和电极中的布洛赫态，我们求解了开放系统中的电子输运问题，并计算各磁性层受到的力矩。
+
+相关成果发表于 *Physical Review Letters* 和 *Physical Review B* 等期刊。
+
+[**阅读博士论文（PDF）**](/mypaper/thesis/wangshuaiphd.pdf)
 
 ---
 
-## 自旋转移力矩的第一性原理模拟
+# 医学图像与三维可视化
 
-<br>
-近年来，磁性隧道系统和磁畴壁动力学实验需要完整的量子力学描述。我们采用第一性原理量子输运方法，研究具有非共线磁化方向的层状磁性系统中的自旋转移力矩（STT）。通过将散射区域中的波函数与引线中的布洛赫态相匹配来求解开放系统的散射问题，并基于所得散射波函数从自旋相关电子态中评估自旋转移力矩。本工作为模拟纳米级磁性系统中电流诱导力矩提供了具有物理基础的高效框架。
-[[pdf](./mypaper/thesis/wangshuaiphd.pdf)]
+## 医学三维可视化引擎
 
----
+**C++ · OpenGL · 体绘制 · VR / AR**
 
-## 体渲染引擎
+我带领团队开发医学影像三维可视化引擎，支持用户从不同角度查看组织结构，并对感兴趣的区域进行分割、隐藏和分组。
 
-<div align="left">
-	<img src="/images/prEngine/volumerendering.webp" alt="Volume rendering engine screenshot" loading="lazy">
+- 开发并优化基于光线投射的实时体绘制算法，实现多平面重建（MPR）和表面重建。
+- 使用基于位置的动力学（PBD）和有限元法（FEM）模拟软组织形变，用于手术规划研究。
+
+<div>
+  <img src="/images/prEngine/volumerendering.webp" alt="医学影像工作站中的三维体绘制" loading="lazy">
 </div>
 
-<br>
-带领团队基于 OpenGL/HLSL 开发核心算法（光线投射），并对算法进行优化，满足医学影像数据实时三维渲染及分割、隐藏、分组等复杂交互操作的需求。
+### 手术规划与空间协作
 
----
+我还参与开发了 HoloLens 多用户协作系统，让多位用户在同一空间中查看对齐的三维模型。团队将医学影像数据用于 VR、AR 和 3D 打印原型，并在中国国际医疗器械博览会（CMEF）展出。
 
-## 医学图像中的 VR/AR/3D 打印应用
-
-<div align="left">
-	<img src="/images/prEngine/vrar3dprinting.webp" alt="VR/AR/3D printing medical image application" loading="lazy">
+<div>
+  <img src="/images/prEngine/vrar3dprinting.webp" alt="医学影像在 VR、AR 和 3D 打印中的应用" loading="lazy">
 </div>
 
-<br>
-带领团队开发了多款基于 VR/AR 和 3D 打印技术的有趣产品原型，在 CMEF 展览会上展出并受到众多媒体报道和关注。这些产品能够渲染真实医学影像数据，为手术规划提供有效支撑。
+## 医学图像处理与分析
 
----
+**C++ · 图像分割 · 计算机辅助检测 · Intel IPP**
 
-## 医学后处理算法
+我开发的医学影像后处理算法已集成到商业医学影像工作站中，相关工作涉及十余项专利。
 
-<div align="left">
-	<img src="/images/prEngine/algorithm.webp" alt="Medical post-processing algorithm visualization" loading="lazy">
+- 开发结肠分割、中心线提取及结肠息肉计算机辅助检测（CAD）算法。
+- 使用 OpenGL 实现神经纤维和脑部磁共振图像的可视化，并使用 Intel IPP 加速图像处理。
+
+<div>
+  <img src="/images/prEngine/algorithm.webp" alt="医学图像分割与后处理结果" loading="lazy">
 </div>
-
-<br>
-开发结肠分割算法、结肠中心线提取算法及结肠息肉 CAD 诊断算法；基于 OpenGL（HLSL）实现神经纤维和 MR 脑图像可视化；使用 Intel IPP 技术进行加速。算法已集成至产品中，拥有 10 余项相关专利。
 
 </div>
 
 <div class="lang-en" markdown="1">
 
-## XPBD Cloth Simulation Demo
+# AI & Developer Tools
 
-This is a cloth simulation demo based on the Extended Position-Based Dynamics (XPBD) algorithm, accelerated with CUDA. It supports stretch, bend, fixed, and long-range constraints, along with particle self-collision and SDF collision handling, with real-time visualization via OpenGL. High performance and stability are achieved through GPU-friendly constraint solving, stable time-stepping, spatial hashing for collision detection, and multi-level optimizations for atomic operations and memory access.
+## UE DevAgent
+
+**Python · Deep Agents Code · DeepSeek API · Unreal MCP · Agent Skills**
+
+I'm building an AI assistant for Unreal Engine developers. One question guides the project. How can a developer trace a gameplay feature when its implementation spans both C++ and Blueprints?
+
+- Built the prototype on Deep Agents Code and integrated the DeepSeek API.
+- Connected Unreal MCP and Agent Skills to retrieve project and Blueprint information for analysis alongside C++ code.
+
+**Prototype in testing.** I'm evaluating whether the assistant can select the right tools for a question, locate the relevant code and Blueprints, and use that evidence to explain gameplay or diagnose a problem.
+
+<a href="/images/prEngine/ue-devagent.svg" target="_blank" rel="noopener">
+  <img src="/images/prEngine/ue-devagent.svg" width="960" height="540" alt="UE DevAgent tools and use cases, including C++ and Blueprint analysis, gameplay logic, and issue diagnosis. Open the full-size diagram.">
+</a>
 
 ---
 
-## 2D Rigid Body Physics Engine
+# Physics Engines & Numerical Simulation
 
-<div align="left">
-	<img src="/images/prEngine/Impulse2D.webp" alt="Impulse 2D physics engine demo screenshot" loading="lazy">
+## Impulse 2D Rigid Body Engine
+
+**C++ · Collision Detection · Rigid Body Dynamics · Constraint Solving**
+
+Inspired by Box2D, I built Impulse 2D independently to explore how to keep interacting rigid bodies stable over long simulations.
+
+- Implemented broad-phase and narrow-phase collision detection to identify candidate pairs, compute contact points, and build contact manifolds.
+- Modeled translation and rotation, accounting for friction and restitution in collision response.
+- Implemented a sequential impulse solver and tuned its numerical stability for complex constraint graphs.
+
+[**Run Impulse 2D in your browser →**](https://swang81.github.io/Impuse2DWebDemo/) · [**Read the development notes →**](https://swang81.github.io/DevNotes/)
+
+<div>
+  <img src="/images/prEngine/Impulse2D.webp" alt="Rigid body collisions and constraints in Impulse 2D" loading="lazy">
 </div>
 
-I developed a custom 2D rigid body physics engine inspired by Box2D, focusing on clarity of physical modeling and numerical stability. The engine implements rigid body dynamics with linear and angular motion, impulse-based collision resolution, and iterative constraint solving. Core features include broad-phase and narrow-phase collision detection, contact manifolds, restitution and friction modeling, and a Sequential Impulse (Gauss–Seidel) solver derived from Lagrange multiplier formulations.The notes for the **Impulse** 2D physics engine are available [here](https://swang81.github.io/DevNotes/).
+## XPBD Cloth Simulation
 
- You can run the **Impulse 2D Demo** directly in your browser by clicking [this link.](https://swang81.github.io/Impuse2DWebDemo/)
+**CUDA · OpenGL · Extended Position-Based Dynamics (XPBD)**
 
----
+I used CUDA to solve cloth constraints in parallel and OpenGL to inspect the simulation in real time as the fabric stretched, bent, and collided with objects.
 
-##  Surface Model for Water Drop Animation
+- Implemented stretch, bending, pinning, and long-range constraints to control deformation.
+- Used spatial hashing to accelerate particle self-collision detection and signed distance fields (SDFs) for collisions with external objects.
+- Tuned the time-stepping scheme for stability and optimized GPU atomic operations and memory access.
 
-<div align="left">
-	<img src="/images/prEngine/droplet.webp" alt="Water droplet surface simulation" loading="lazy">
+## Water Droplet Dynamics & Surface Simulation
+
+**C++ · Computational Geometry · Fluid Simulation · Real-Time Rendering**
+
+During my postdoctoral research, I helped develop a deformable surface model to simulate how droplets move, collide, and merge on different solid surfaces.
+
+- Modeled surface tension using implicit curvature flow and controlled how droplets spread by adjusting the contact angle.
+- Updated mesh topology as droplets deformed to preserve mesh quality and rendered the simulation in real time on the GPU.
+
+We published our findings in *IEEE Transactions on Visualization and Computer Graphics*.
+
+[**Read the paper (PDF)**](/mypaper/papers/tvcg.pdf) · [**Watch the demo (MP4, 57 MB)**](/mypaper/papers/02_WaterDropAnimation.mp4)
+
+<div>
+  <img src="/images/prEngine/droplet.webp" alt="Droplet shapes and motion on different surfaces" loading="lazy">
 </div>
 
-<iframe title="Water Drop Animation Surface Model Demo" src="//player.bilibili.com/player.html?bvid=BV1rV4y1b7WJ&page=1" loading="lazy" allowfullscreen></iframe>
+<iframe title="Water Drop Animation Surface Model Demo" src="https://player.bilibili.com/player.html?bvid=BV1rV4y1b7WJ&page=1&autoplay=0" loading="lazy" allowfullscreen></iframe>
 
-<br>
-As a postdoctoral researcher, we proposed a deformable surface model to simulate the flow behavior of water droplets on different solid surfaces. In the Lagrangian coordinate system, at each time step, the implicit curvature flow operator is used to simulate the surface tension of water, the contact angle operator is used to change the shape of water droplets on the solid surface, and the topological structure of the mesh is optimized to improve the robustness of the mesh. Through a series of numerical experiments, it is proved that real-time rendering can be achieved.  It was published in IEEE.
+## First-Principles Quantum Transport Simulation
 
----
+**Electronic Structure · Numerical Simulation · Quantum Transport**
 
-## First-principles simulation of spin-transfer torques
+My doctoral research explored how electric currents exert spin-transfer torque on magnetic layers with different magnetization directions. We matched electron wave functions in the scattering region to Bloch states in the leads to solve the open-system transport problem and calculate the torque on each layer.
 
-<br>
-Recent experiments on magnetic tunneling systems and domain-wall dynamics require a full quantum-mechanical description. We study spin-transfer torques (STTs) in layered magnetic systems with noncollinear magnetization using a first-principles quantum transport approach.
+Our publications include articles in *Physical Review Letters* and *Physical Review B*.
 
-The scattering problem of the open system is solved by matching the wave function in the scattering region with Bloch states in the leads. Based on the resulting scattering wave function, spin-transfer torques are evaluated from the spin-dependent electronic states.
-
-This work provides a physically grounded and efficient framework for simulating current-induced torques in nanoscale magnetic systems.
-[[pdf](./mypaper/thesis/wangshuaiphd.pdf)]
+[**Read the doctoral thesis (PDF)**](/mypaper/thesis/wangshuaiphd.pdf)
 
 ---
 
-## Volume Rendering Engine
+# Medical Imaging & 3D Visualization
 
-<div align="left">
-	<img src="/images/prEngine/volumerendering.webp" alt="Volume rendering engine screenshot" loading="lazy">
+## 3D Medical Visualization Engine
+
+**C++ · OpenGL · Volume Rendering · VR / AR**
+
+I led a team developing a 3D medical imaging engine that lets users inspect anatomy from different angles and segment, hide, or group regions of interest.
+
+- Developed and optimized real-time volume rendering using ray casting and implemented multiplanar reconstruction (MPR) and surface reconstruction.
+- Simulated soft tissue deformation for surgical planning research using position-based dynamics (PBD) and the finite element method (FEM).
+
+<div>
+  <img src="/images/prEngine/volumerendering.webp" alt="Volume rendering in a medical imaging workstation" loading="lazy">
 </div>
 
-<br>
-Lead the team to develop the core algorithm( Ray-Casting) based on OpenGL/HLSL and optimize the algorithm to meet the requirements of real-time 3D rendering of medical image data and various complex interactive operations , such as splitting, hiding, group,etc.
+### Surgical Planning & Spatial Collaboration
 
----
+I also helped build a multi-user HoloLens system that aligned 3D models in a shared space. Our team exhibited VR, AR, and 3D printing prototypes based on medical imaging data at the China International Medical Equipment Fair (CMEF).
 
-## VR/AR/3D printing in Medical Image Application
-
-<div align="left">
-	<img src="/images/prEngine/vrar3dprinting.webp" alt="VR/AR/3D printing medical image application" loading="lazy">
+<div>
+  <img src="/images/prEngine/vrar3dprinting.webp" alt="Medical imaging applications in VR, AR, and 3D printing" loading="lazy">
 </div>
 
-<br>
-Lead the team to develop many interesting product prototypes, which is based on VR/AR and 3D printing techniques.  They were  exhibited at the CMEF exhibition and were reported and noticed by the many medias. It can render real medical image data and provide effective supporting for surgical planning.
+## Medical Image Processing & Analysis
 
----
+**C++ · Image Segmentation · Computer-Aided Detection · Intel IPP**
 
-## Medical Post-Processing Algorithm
+The image processing algorithms I developed shipped in a commercial medical imaging workstation. The work contributed to more than ten patents.
 
-<div align="left">
-	<img src="/images/prEngine/algorithm.webp" alt="Medical post-processing algorithm visualization" loading="lazy">
+- Developed algorithms for colon segmentation, centerline extraction, and computer-aided detection (CAD) of colorectal polyps.
+- Visualized nerve fibers and brain MRI data with OpenGL and accelerated image processing with Intel IPP.
+
+<div>
+  <img src="/images/prEngine/algorithm.webp" alt="Medical image segmentation and post-processing results" loading="lazy">
 </div>
-
-<br>
-Develop colon segmentation algorithms, colon centerline extraction, and colon polyp CAD diagnosis algorithms. Visualize the neuro fibers and MR brain Images based on OpenGL(HLSL). Intel IPP technology is used for acceleration. Algorithms have been integrated into the products. It has more than 10 related patents.
 
 </div>
