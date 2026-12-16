@@ -8,7 +8,7 @@ title: Technical Projects
 
 <div class="lang-zh" markdown="1">
 
-# AI 与研发工具
+# AI 与游戏系统
 
 ## UE DevAgent
 
@@ -24,6 +24,22 @@ title: Technical Projects
 <a href="/images/prEngine/ue-devagent.svg" target="_blank" rel="noopener">
   <img src="/images/prEngine/ue-devagent.svg" width="960" height="540" alt="UE DevAgent 技术栈与应用场景，包括 C++ 和蓝图分析、玩法逻辑理解及问题诊断。点击查看大图。">
 </a>
+
+---
+
+## UE5 NPC 群体调度与动态资源管理
+
+**Unreal Engine 5.7 · C++ · Behavior Tree · Detour Crowd**
+
+我用 UE5 搭建了 **200 个 NPC** 的群体仿真场景，实现了游走、集结、排队、疏散等 7 种行为，并用 Detour Crowd 处理局部避障。
+
+- **资源管理**　静止时换用轻量模型，释放外观资源引用，降低 AI 更新频率并暂停移动。疏散时异步加载资源，分帧恢复移动和外观。
+- **实测性能**　从全员使用完整模型游走到全员使用轻量模型静止，游戏线程耗时由 **37.17 ms 降至 4.98 ms**，降幅约 **86.6%**。
+- **自动化测试**　10 轮完整流程和 30 轮快速状态切换均无超时或状态滞留。
+
+<video width="960" height="540" controls muted playsinline preload="none" poster="/images/prEngine/npc-crowd.jpg" src="/images/prEngine/npc-crowd.mp4" aria-label="UE5 群体调度演示：NPC 集结并在入口前排成蛇形队列">
+  <a href="/images/prEngine/npc-crowd.mp4">观看 NPC 群体调度演示（MP4）</a>
+</video>
 
 ---
 
@@ -130,7 +146,7 @@ title: Technical Projects
 
 <div class="lang-en" markdown="1">
 
-# AI & Developer Tools
+# AI & Gameplay Systems
 
 ## UE DevAgent
 
@@ -146,6 +162,22 @@ I'm building an AI assistant for Unreal Engine developers. One question guides t
 <a href="/images/prEngine/ue-devagent.svg" target="_blank" rel="noopener">
   <img src="/images/prEngine/ue-devagent.svg" width="960" height="540" alt="UE DevAgent tools and use cases, including C++ and Blueprint analysis, gameplay logic, and issue diagnosis. Open the full-size diagram.">
 </a>
+
+---
+
+## UE5 NPC Crowd Scheduling & Dynamic Resource Management
+
+**Unreal Engine 5.7 · C++ · Behavior Tree · Detour Crowd**
+
+I built a **200-NPC** simulation in UE5 with seven behavior states, including wandering, gathering, queuing, and dispersing. Detour Crowd handles local avoidance.
+
+- **Resource management** — Stationary NPCs switch to lightweight proxies, release appearance asset references, pause movement, and update AI less often. When the crowd disperses, assets load asynchronously and NPCs regain movement and appearance over several frames.
+- **Performance** — Game thread time fell from **37.17 ms to 4.98 ms** (about **86.6%**) as all NPCs switched from wandering with full models to standing still with lightweight proxies.
+- **Automated tests** — Across 10 full cycles and 30 rounds of rapid state changes, no NPC timed out or got stuck in a transition.
+
+<video width="960" height="540" controls muted playsinline preload="none" poster="/images/prEngine/npc-crowd.jpg" src="/images/prEngine/npc-crowd.mp4" aria-label="UE5 crowd demo showing NPCs gathering and forming a winding queue at an entrance">
+  <a href="/images/prEngine/npc-crowd.mp4">Watch the NPC crowd demo (MP4)</a>
+</video>
 
 ---
 

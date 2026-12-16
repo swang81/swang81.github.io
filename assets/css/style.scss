@@ -129,13 +129,13 @@
 .article-wrap pre { overflow-x: auto; }
 .article-wrap p code { white-space: normal; }
 
-.article-wrap iframe, .article-wrap img {
+.article-wrap iframe, .article-wrap img, .article-wrap video {
   display: block;
   max-width: 100%;
   margin: 1.25em auto;
   border-radius: 6px;
 }
-.article-wrap img { height: auto; }
+.article-wrap img, .article-wrap video { height: auto; }
 .article-wrap .cloth-demo {
   display: block;
   width: 100%;
