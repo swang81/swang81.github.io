@@ -42,12 +42,6 @@
     // Update html lang attribute
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
 
-    // 更新移动端面板标题
-    var panelTitle = document.getElementById('toc-mobile-panel-title');
-    if (panelTitle) panelTitle.textContent = lang === 'zh' ? '目录' : 'Contents';
-    var btnLabel = document.getElementById('toc-btn-label');
-    if (btnLabel) btnLabel.textContent = lang === 'zh' ? '目录' : 'TOC';
-
     buildToc(lang);
   }
 
@@ -62,8 +56,6 @@
     var headings = container.querySelectorAll('h1, h2');
     if (headings.length === 0) {
       tocEl.style.display = 'none';
-      var btn = document.getElementById('toc-mobile-btn');
-      if (btn) btn.classList.remove('toc-visible');
       return;
     }
 
@@ -81,24 +73,14 @@
       ul.appendChild(li);
     }
 
-    tocEl.innerHTML = '';
-    tocEl.appendChild(ul);
+    var details = document.createElement('details');
+    var summary = document.createElement('summary');
+    summary.textContent = lang === 'zh' ? '页面目录' : 'Contents';
+    details.open = !!tocEl.querySelector('details[open]');
+    details.appendChild(summary);
+    details.appendChild(ul);
+    tocEl.replaceChildren(details);
     tocEl.style.display = '';
-
-    // 同步更新移动端 panel
-    var panel = document.getElementById('toc-mobile-panel-list');
-    if (panel) {
-      panel.innerHTML = ul.cloneNode(true).outerHTML;
-      // 点击链接后自动关闭面板
-      panel.querySelectorAll('a').forEach(function(a) {
-        a.addEventListener('click', window.closeMobileToc);
-      });
-    }
-    // 控制悬浮按钮显隐（无标题时隐藏按钮）
-    var mobileBtn = document.getElementById('toc-mobile-btn');
-    if (mobileBtn) {
-      mobileBtn.classList.toggle('toc-visible', headings.length > 0);
-    }
   }
 
   function init() {
@@ -111,9 +93,7 @@
     var btn = document.getElementById('lang-toggle');
     if (btn) {
       btn.addEventListener('click', function () {
-        var current;
-        try { current = localStorage.getItem(STORAGE_KEY); } catch (e) {}
-        current = current || DEFAULT_LANG;
+        var current = document.documentElement.lang === 'en' ? 'en' : 'zh';
         var next = current === 'zh' ? 'en' : 'zh';
         try { localStorage.setItem(STORAGE_KEY, next); } catch (e) {}
         applyLanguage(next);
