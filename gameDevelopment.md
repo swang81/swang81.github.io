@@ -18,6 +18,7 @@ title: 游戏开发
 
 ### 游戏系统开发与性能优化
 
+- 开发摩托车逃生机制，玩家集齐火花塞、维修包和钥匙后，可解锁摩托车并骑车逃离。
 - 参与道具收集系统开发，排查涉及 Gameplay Ability System（GAS）、物理碰撞和资源加载的问题。
 - 参与排查和修复游戏内电网系统及后端玩家进度存储中的问题。
 - 使用 Unreal Insights 定位性能瓶颈，优化游戏运行效率。
@@ -131,6 +132,7 @@ This horror action game supports single-player and multiplayer modes. I worked w
 
 ### Gameplay systems and performance optimization
 
+- Implemented a motorcycle escape mechanic. Players can unlock the motorcycle and ride it to safety after collecting a spark plug, a repair kit, and a key.
 - Contributed to the item collection system and investigated issues involving the Gameplay Ability System (GAS), physics collisions, and asset loading.
 - Helped diagnose and fix issues in the in-game power grid and the backend system that saves player progress.
 - Used Unreal Insights to identify runtime bottlenecks and optimize performance.
