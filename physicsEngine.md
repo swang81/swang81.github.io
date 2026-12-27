@@ -10,7 +10,7 @@ title: Technical Projects
 
 # AI 与游戏系统
 
-## TankMind — 坦克战术 AI（2026.01 — 2026.03）
+## TankMind — 坦克战术 AI
 {: #tankmind-zh}
 
 **Python · Pygame · Utility AI · A***
@@ -169,7 +169,7 @@ title: Technical Projects
 
 # AI & Gameplay Systems
 
-## TankMind — Tactical Tank AI (Jan–Mar 2026)
+## TankMind — Tactical Tank AI 
 {: #tankmind-en}
 
 **Python · Pygame · Utility AI · A\***
