@@ -19,7 +19,7 @@ title: Technical Projects
 
 - 战术决策：用 Utility AI 选择追击、拦截和拾取任务，由防守状态机根据基地威胁和回防耗时接管紧急任务。
 - 动作规划：实现 A* 寻路与破墙路线规划，结合敌方运动预测、多弹道模拟和短时避弹，将战术目标转成逐帧移动与射击指令。提供可选的时序影响力地图，用于路径风险评估和防守站位。
-- 评测与优化：搭建固定步长仿真和逐帧回放，基础策略在 35 关、350 局中通关 301 局（86.1%）。
+- 评测与优化：搭建测试平台，原本 35 关，每关测试10次，350 局中通关 301 局（86.1%）。
 
 <video style="display:block; width:100%; max-width:720px; height:auto; margin:1.25em auto" width="1144" height="668" controls muted playsinline preload="none" poster="/images/prEngine/tankmind-poster.webp" src="/images/prEngine/tankmind.mp4" aria-label="TankMind 坦克 AI 实机演示">
   <a href="/images/prEngine/tankmind.mp4">观看 TankMind 演示（MP4）</a>
@@ -178,7 +178,7 @@ TankMind adds real-time AI decision-making to the NES game *Battle City*. The AI
 
 - **Tactical decisions.** Utility AI selects pursuit, interception, and item pickup tasks. A defensive state machine takes over during emergencies based on the threat to the base and the estimated time to return.
 - **Action planning.** A* pathfinding and route planning through breakable walls work with enemy movement prediction, multi-projectile simulation, and short-horizon avoidance to turn tactical goals into frame-by-frame movement and firing commands. An optional time-varying influence map helps assess route risk and choose defensive positions.
-- **Evaluation and optimization.** A fixed-step simulator and frame-by-frame replay support testing. The baseline policy cleared **301 of 350 runs (86.1%)** across **35 levels**.
+- **Evaluation and optimization.** I built a testing platform and ran each of the **35 original levels** 10 times. The AI cleared **301 of 350 runs (86.1%)**.
 
 <video style="display:block; width:100%; max-width:720px; height:auto; margin:1.25em auto" width="1144" height="668" controls muted playsinline preload="none" poster="/images/prEngine/tankmind-poster.webp" src="/images/prEngine/tankmind.mp4" aria-label="TankMind gameplay AI demo">
   <a href="/images/prEngine/tankmind.mp4">Watch the TankMind demo (MP4)</a>
