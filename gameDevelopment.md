@@ -32,7 +32,7 @@ title: 游戏开发
 [**在 Steam 查看 →**](https://store.steampowered.com/app/3219630/)
 
 <div>
-<img src="/images/gameDev/halloween.png" alt="Halloween: The Game 中的夜间墓园场景" loading="lazy">
+<img src="/images/gameDev/halloween-1280.webp" srcset="/images/gameDev/halloween-768.webp 768w, /images/gameDev/halloween-1280.webp 1280w" sizes="(min-width: 1158px) 820px, (min-width: 1000px) calc(90vw - 222px), (min-width: 912px) 820px, 90vw" width="1280" height="730" alt="Halloween: The Game 中的夜间墓园场景" loading="lazy">
 </div>
 
 ## Bullet Hell IRL
@@ -145,7 +145,7 @@ This horror action game supports single-player and multiplayer modes. I worked w
 [**View on Steam →**](https://store.steampowered.com/app/3219630/)
 
 <div>
-<img src="/images/gameDev/halloween.png" alt="A cemetery at night in Halloween: The Game" loading="lazy">
+<img src="/images/gameDev/halloween-1280.webp" srcset="/images/gameDev/halloween-768.webp 768w, /images/gameDev/halloween-1280.webp 1280w" sizes="(min-width: 1158px) 820px, (min-width: 1000px) calc(90vw - 222px), (min-width: 912px) 820px, 90vw" width="1280" height="730" alt="A cemetery at night in Halloween: The Game" loading="lazy">
 </div>
 
 ## Bullet Hell IRL

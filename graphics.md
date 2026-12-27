@@ -82,7 +82,7 @@ title: Graphics & Art
 这是我学习 PBR 时完成的作业。我以废土风格的游戏道具为练习对象，从建模、UV 展开、贴图烘焙和绘制，一直做到最终渲染。
 
 <div>
-  <a href="/images/gameDev/pbrgun1.webp" target="_blank" rel="noopener"><img src="/images/gameDev/pbrgun1.webp" width="4096" height="2160" alt="废土风格游戏道具的多角度渲染与材质细节" loading="lazy"></a>
+  <a href="/images/gameDev/pbrgun1.webp" target="_blank" rel="noopener"><img src="/images/gameDev/pbrgun1-1440.webp" srcset="/images/gameDev/pbrgun1-768.webp 768w, /images/gameDev/pbrgun1-1440.webp 1440w" sizes="(min-width: 1158px) 820px, (min-width: 1000px) calc(90vw - 222px), (min-width: 912px) 820px, 90vw" width="1440" height="759" alt="废土风格游戏道具的多角度渲染与材质细节" loading="lazy"></a>
 </div>
 
 [**下载 FBX 模型和 Unity 所需贴图 →**](https://github.com/swang81/MyModels/)
@@ -102,13 +102,13 @@ title: Graphics & Art
 我用 Substance 3D Designer 练习了两组建筑材质。第一组对比裸露砖墙、局部剥落和完整抹灰三种表面状态。
 
 <div>
-  <a href="/images/gameDev/sd1.webp" target="_blank" rel="noopener"><img src="/images/gameDev/sd1.webp" width="3840" height="2160" alt="裸露红砖、局部剥落的墙面与完整抹灰表面" loading="lazy"></a>
+  <a href="/images/gameDev/sd1.webp" target="_blank" rel="noopener"><img src="/images/gameDev/sd1-1440.webp" srcset="/images/gameDev/sd1-768.webp 768w, /images/gameDev/sd1-1440.webp 1440w" sizes="(min-width: 1158px) 820px, (min-width: 1000px) calc(90vw - 222px), (min-width: 912px) 820px, 90vw" width="1440" height="810" alt="裸露红砖、局部剥落的墙面与完整抹灰表面" loading="lazy"></a>
 </div>
 
 第二组对比屋瓦的轮廓、排列方式和表面变化。
 
 <div>
-  <a href="/images/gameDev/sd2.webp" target="_blank" rel="noopener"><img src="/images/gameDev/sd2.webp" width="3840" height="2160" alt="三种红色屋瓦材质，展示瓦片形状、排列和苔藓细节" loading="lazy"></a>
+  <a href="/images/gameDev/sd2.webp" target="_blank" rel="noopener"><img src="/images/gameDev/sd2-1440.webp" srcset="/images/gameDev/sd2-768.webp 768w, /images/gameDev/sd2-1440.webp 1440w" sizes="(min-width: 1158px) 820px, (min-width: 1000px) calc(90vw - 222px), (min-width: 912px) 820px, 90vw" width="1440" height="810" alt="三种红色屋瓦材质，展示瓦片形状、排列和苔藓细节" loading="lazy"></a>
 </div>
 
 </div>
@@ -189,7 +189,7 @@ I used Unity’s particle system to explore three different rhythms of motion in
 For this assignment, I took a post-apocalyptic game prop from the initial model through UV unwrapping, texture baking, painting, and final rendering.
 
 <div>
-  <a href="/images/gameDev/pbrgun1.webp" target="_blank" rel="noopener"><img src="/images/gameDev/pbrgun1.webp" width="4096" height="2160" alt="Multiple views and material details of the finished game prop" loading="lazy"></a>
+  <a href="/images/gameDev/pbrgun1.webp" target="_blank" rel="noopener"><img src="/images/gameDev/pbrgun1-1440.webp" srcset="/images/gameDev/pbrgun1-768.webp 768w, /images/gameDev/pbrgun1-1440.webp 1440w" sizes="(min-width: 1158px) 820px, (min-width: 1000px) calc(90vw - 222px), (min-width: 912px) 820px, 90vw" width="1440" height="759" alt="Multiple views and material details of the finished game prop" loading="lazy"></a>
 </div>
 
 [**Download the FBX model and textures for Unity →**](https://github.com/swang81/MyModels/)
@@ -209,13 +209,13 @@ A separate texturing exercise focused on the casing, cable, and printed labels o
 I created two sets of architectural materials in Substance 3D Designer. The first compares exposed brick, partially crumbled plaster, and an intact plaster finish.
 
 <div>
-  <a href="/images/gameDev/sd1.webp" target="_blank" rel="noopener"><img src="/images/gameDev/sd1.webp" width="3840" height="2160" alt="Exposed red brick, damaged plaster, and intact plaster" loading="lazy"></a>
+  <a href="/images/gameDev/sd1.webp" target="_blank" rel="noopener"><img src="/images/gameDev/sd1-1440.webp" srcset="/images/gameDev/sd1-768.webp 768w, /images/gameDev/sd1-1440.webp 1440w" sizes="(min-width: 1158px) 820px, (min-width: 1000px) calc(90vw - 222px), (min-width: 912px) 820px, 90vw" width="1440" height="810" alt="Exposed red brick, damaged plaster, and intact plaster" loading="lazy"></a>
 </div>
 
 The second explores how tile shapes, overlapping patterns, and surface details change the appearance of a roof.
 
 <div>
-  <a href="/images/gameDev/sd2.webp" target="_blank" rel="noopener"><img src="/images/gameDev/sd2.webp" width="3840" height="2160" alt="Three red roof tile materials with different shapes, patterns, and moss coverage" loading="lazy"></a>
+  <a href="/images/gameDev/sd2.webp" target="_blank" rel="noopener"><img src="/images/gameDev/sd2-1440.webp" srcset="/images/gameDev/sd2-768.webp 768w, /images/gameDev/sd2-1440.webp 1440w" sizes="(min-width: 1158px) 820px, (min-width: 1000px) calc(90vw - 222px), (min-width: 912px) 820px, 90vw" width="1440" height="810" alt="Three red roof tile materials with different shapes, patterns, and moss coverage" loading="lazy"></a>
 </div>
 
 </div>

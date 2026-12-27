@@ -7,7 +7,7 @@ layout: page
 # 关于我
 
 <div>
-<img src="/images/aboutMe/background.webp" alt="Jack Wang - background" loading="lazy">
+<img src="/images/aboutMe/background.webp" srcset="/images/aboutMe/background-768.webp 768w, /images/aboutMe/background-1280.webp 1280w, /images/aboutMe/background.webp 1536w" sizes="(min-width: 1158px) 820px, (min-width: 1000px) calc(90vw - 222px), (min-width: 912px) 820px, 90vw" width="1536" height="1024" alt="Jack Wang - background" fetchpriority="high">
 </div>
 
 我是 **Jack**，一名专注于 Unreal Engine 游戏开发的高级研发工程师。我拥有物理学博士学位，曾从事计算机图形学研究。
@@ -39,7 +39,7 @@ layout: page
 # About Me
 
 <div>
-<img src="/images/aboutMe/background.webp" alt="Jack Wang - background" loading="lazy">
+<img src="/images/aboutMe/background.webp" srcset="/images/aboutMe/background-768.webp 768w, /images/aboutMe/background-1280.webp 1280w, /images/aboutMe/background.webp 1536w" sizes="(min-width: 1158px) 820px, (min-width: 1000px) calc(90vw - 222px), (min-width: 912px) 820px, 90vw" width="1536" height="1024" alt="Jack Wang - background" fetchpriority="high">
 </div>
 
 I'm **Jack**, a senior software engineer specializing in game development with Unreal Engine. I hold a PhD in physics and have a research background in computer graphics.
