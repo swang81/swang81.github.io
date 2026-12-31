@@ -10,6 +10,21 @@ title: Technical Projects
 
 # AI 与游戏系统
 
+## LLMBehaviorLab — DeepSeek + UE5 AI Agent 控制
+{: #llmbehaviorlab-zh}
+
+**Unreal Engine 5.8 · C++ · DeepSeek API · AIController / NavMesh**
+
+这是一个用自然语言控制 NPC 的 UE5 原型。玩家可以让机器人挪动某个砖块到指定槽位、循环交换两个槽位里的砖，也可以切换到手柄操控。
+
+- **两阶段规划**：DeepSeek 先从指令中提取目标和约束。UE 根据关卡状态检查目标是否可行、筛选可用的中转槽，再请求 DeepSeek 生成移动、拾取和放置动作。
+- **引擎执行**：UE 在场景快照上预演计划，验证最终状态是否满足目标，再通过 AIController 和 NavMesh 调度移动，并在抓放前检查实时状态。持续换位的后续轮次由 UE 本地生成。
+- **控制模式切换**：机器人空闲时可切换键盘操控与 Agent 自动执行。两种模式共用抓放接口和场景状态。
+
+[**在哔哩哔哩观看演示 →**](https://www.bilibili.com/video/BV1ym2SzjEJr/)
+
+<iframe title="LLMBehaviorLab 搬砖机器人实机演示" src="https://player.bilibili.com/player.html?bvid=BV1ym2SzjEJr&amp;page=1&amp;autoplay=0" loading="lazy" allowfullscreen></iframe>
+
 ## TankMind — 坦克战术 AI
 {: #tankmind-zh}
 
@@ -169,15 +184,30 @@ title: Technical Projects
 
 # AI & Gameplay Systems
 
+## LLMBehaviorLab — AI Agent Control with DeepSeek and UE5
+{: #llmbehaviorlab-en}
+
+**Unreal Engine 5.8 · C++ · DeepSeek API · AIController / NavMesh**
+
+This UE5 prototype lets players control a brick-sorting NPC with natural-language commands. Players can ask the robot to move a specific brick to a designated slot or keep swapping the bricks in two slots. They can also switch to manual gamepad control.
+
+- **Two-stage planning**: DeepSeek first extracts the player's goal and constraints. Unreal checks whether the goal is feasible in the current scene and identifies available buffer slots. If the checks pass, Unreal asks DeepSeek to generate the move, pickup, and placement actions.
+- **Plan validation and execution**: Unreal simulates the full sequence against a scene snapshot to verify that the final state matches the goal. It uses AIController and NavMesh for movement and checks the live scene before each pickup or placement. For continuous swaps, Unreal generates subsequent rounds locally.
+- **Manual and agent control**: While the robot is idle, players can switch between agent control and manual control with a keyboard or gamepad. Both modes share the same pickup and placement interface and scene state.
+
+[**Watch the demo on Bilibili →**](https://www.bilibili.com/video/BV1ym2SzjEJr/)
+
+<iframe title="LLMBehaviorLab brick-sorting robot gameplay demo" src="https://player.bilibili.com/player.html?bvid=BV1ym2SzjEJr&amp;page=1&amp;autoplay=0" loading="lazy" allowfullscreen></iframe>
+
 ## TankMind — Tactical Tank AI 
 {: #tankmind-en}
 
 **Python · Pygame · Utility AI · A\***
 
-TankMind adds real-time AI decision-making to the NES game *Battle City*. The AI switches between pursuit, interception, item pickup, and base defense as the battlefield changes. It executes those decisions through pathfinding, predictive aiming, and short-horizon projectile avoidance.
+TankMind adds real-time AI decision-making to the Famicom game *Battle City*. The AI switches between pursuit, interception, item pickup, and base defense as the battlefield changes. It executes those decisions through pathfinding, predictive aiming, and short-horizon projectile avoidance.
 
 - **Tactical decisions.** Utility AI selects pursuit, interception, and item pickup tasks. A defensive state machine takes over during emergencies based on the threat to the base and the estimated time to return.
-- **Action planning.** A* pathfinding and route planning through breakable walls work with enemy movement prediction, multi-projectile simulation, and short-horizon avoidance to turn tactical goals into frame-by-frame movement and firing commands. An optional time-varying influence map helps assess route risk and choose defensive positions.
+- **Action planning.** A* pathfinding and route planning through breakable walls work with enemy movement prediction, simulation of multiple projectile trajectories, and short-horizon avoidance to turn tactical goals into frame-by-frame movement and firing commands. An optional time-varying influence map helps assess route risk and choose defensive positions.
 - **Evaluation and optimization.** I built a testing platform and ran each of the **35 original levels** 10 times. The AI cleared **301 of 350 runs (86.1%)**.
 
 <video style="display:block; width:100%; max-width:720px; height:auto; margin:1.25em auto" width="1144" height="668" controls muted playsinline preload="none" poster="/images/prEngine/tankmind-poster.webp" src="/images/prEngine/tankmind.mp4" aria-label="TankMind gameplay AI demo">
@@ -225,7 +255,7 @@ I built a **200-NPC** simulation in UE5 with seven behavior states, including wa
 
 **C++ · Collision Detection · Rigid Body Dynamics · Constraint Solving**
 
-Inspired by Box2D, I built Impulse 2D independently to explore how to keep interacting rigid bodies stable over long simulations.
+Inspired by Box2D, I built Impulse 2D independently to explore how to keep multiple rigid bodies in contact and subject to constraints stable over long simulations.
 
 - Implemented broad-phase and narrow-phase collision detection to identify candidate pairs, compute contact points, and build contact manifolds.
 - Modeled translation and rotation, accounting for friction and restitution in collision response.
@@ -262,7 +292,7 @@ During my postdoctoral research, I helped develop a deformable surface model to 
 
 We published our findings in *IEEE Transactions on Visualization and Computer Graphics*.
 
-[**Read the paper (PDF)**](/mypaper/papers/tvcg.pdf) · [**Watch the demo (MP4, 57 MB)**](/mypaper/papers/02_WaterDropAnimation.mp4)
+[**Read the paper (PDF)**](/mypaper/papers/tvcg.pdf) · [**Watch the demo (MP4, approx. 57 MB)**](/mypaper/papers/02_WaterDropAnimation.mp4)
 
 <div>
   <img src="/images/prEngine/droplet.webp" alt="Droplet shapes and motion on different surfaces" loading="lazy">
@@ -299,7 +329,7 @@ I led a team developing a 3D medical imaging engine that lets users inspect anat
 
 ### Surgical Planning & Spatial Collaboration
 
-I also helped build a multi-user HoloLens system that aligned 3D models in a shared space. Our team exhibited VR, AR, and 3D printing prototypes based on medical imaging data at the China International Medical Equipment Fair (CMEF).
+I also helped build a multi-user HoloLens system that let several users view aligned 3D models in the same space. Our team exhibited VR, AR, and 3D printing prototypes based on medical imaging data at the China International Medical Equipment Fair (CMEF).
 
 <div>
   <img src="/images/prEngine/vrar3dprinting.webp" alt="Medical imaging applications in VR, AR, and 3D printing" loading="lazy">
@@ -309,7 +339,7 @@ I also helped build a multi-user HoloLens system that aligned 3D models in a sha
 
 **C++ · Image Segmentation · Computer-Aided Detection · Intel IPP**
 
-The image processing algorithms I developed shipped in a commercial medical imaging workstation. The work contributed to more than ten patents.
+The image processing algorithms I developed shipped in a commercial medical imaging workstation. The work involved more than ten patents.
 
 - Developed algorithms for colon segmentation, centerline extraction, and computer-aided detection (CAD) of colorectal polyps.
 - Visualized nerve fibers and brain MRI data with OpenGL and accelerated image processing with Intel IPP.
