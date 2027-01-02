@@ -27,7 +27,7 @@ title: Technical Projects
   <a href="/images/prEngine/fpsally-architecture.webp">
     <img src="/images/prEngine/fpsally-architecture.webp" width="1560" height="920" alt="FPSAlly 系统架构图：本地 Whisper 转写语音，常用指令由本地规则处理，其余指令交给 DeepSeek 规划。UE5 校验并执行计划，MeloTTS 合成语音反馈。" loading="lazy" decoding="async">
   </a>
-  <figcaption>FPSAlly 模块部署图 · <a href="/images/prEngine/fpsally-architecture.drawio" download>下载可编辑的 draw.io 源文件</a></figcaption>
+  <figcaption>FPSAlly 模块部署图</figcaption>
 </figure>
 
 ## LLMBehaviorLab — DeepSeek + UE5 AI Agent 控制
@@ -221,7 +221,7 @@ In a Lyra match, tell your NPC teammate in Mandarin to “go to point one, hold 
   <a href="/images/prEngine/fpsally-architecture-en.webp">
     <img src="/images/prEngine/fpsally-architecture-en.webp" width="1560" height="920" alt="FPSAlly architecture. Local Whisper transcribes speech. Local rules handle common commands and DeepSeek plans the others. UE5 validates and executes the plan, and MeloTTS synthesizes spoken feedback." loading="lazy" decoding="async">
   </a>
-  <figcaption>FPSAlly deployment diagram · <a href="/images/prEngine/fpsally-architecture-en.drawio" download>Download the editable draw.io file</a></figcaption>
+  <figcaption>FPSAlly deployment diagram</figcaption>
 </figure>
 
 ## LLMBehaviorLab — AI Agent Control with DeepSeek and UE5
