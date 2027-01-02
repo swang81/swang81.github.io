@@ -1,0 +1,141 @@
+<mxfile host="Electron" compressed="false">
+  <diagram id="tactical-partner" name="模块部署图">
+    <mxGraphModel dx="2608" dy="1559" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1560" pageHeight="920" background="#0a101c" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=top;spacing=0;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;" value="&lt;b&gt;&lt;font color=&quot;#f4f7fe&quot; style=&quot;font-size:48px&quot;&gt;战术伙伴&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="200" x="54" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;html=1;align=left;verticalAlign=top;spacing=0;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;" value="&lt;font color=&quot;#b2c2d9&quot; style=&quot;font-size: 23px;&quot;&gt;DeepSeek 驱动的 UE5 语音战斗伙伴&lt;/font&gt;" vertex="1">
+          <mxGeometry height="35" width="388" x="56" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="pc" parent="1" style="rounded=1;arcSize=7;fillColor=#0f1928;strokeColor=#32465e;html=1;container=1;recursiveResize=0;" value="" vertex="1">
+          <mxGeometry height="699" width="1133" x="52" y="161" as="geometry" />
+        </mxCell>
+        <mxCell id="pc-title" parent="pc" style="text;html=1;align=left;verticalAlign=top;spacing=0;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;" value="&lt;b&gt;&lt;font color=&quot;#f4f7fe&quot; style=&quot;font-size:20px&quot;&gt;玩家电脑&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="32" width="88" x="25" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ue" parent="pc" style="rounded=1;arcSize=7;fillColor=#121f31;strokeColor=#344b66;html=1;container=1;recursiveResize=0;" value="" vertex="1">
+          <mxGeometry height="615" width="732" x="373" y="57" as="geometry" />
+        </mxCell>
+        <mxCell id="ue-title" parent="ue" style="text;html=1;align=left;verticalAlign=top;spacing=0;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;" value="&lt;b&gt;&lt;font color=&quot;#b4d2f5&quot; style=&quot;font-size: 20px;&quot;&gt;UE5 Lyra  / FPS Ally 插件&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="32" width="333" x="25" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="input" parent="ue" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#17263a;strokeColor=#364e69;align=left;verticalAlign=middle;spacingLeft=19;fontFamily=Microsoft YaHei;" value="&lt;b&gt;&lt;font color=&quot;#f4f7fe&quot; style=&quot;font-size:25px&quot;&gt;指令入口&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#b2c2d9&quot; style=&quot;font-size:17px&quot;&gt;整理文本与游戏上下文&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="260" x="33" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="rules" parent="ue" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#17263a;strokeColor=#364e69;align=left;verticalAlign=middle;spacingLeft=19;fontFamily=Microsoft YaHei;" value="&lt;b&gt;&lt;font color=&quot;#f4f7fe&quot; style=&quot;font-size:25px&quot;&gt;本地整句规则&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#b2c2d9&quot; style=&quot;font-size:17px&quot;&gt;匹配「过来」「停下」等常用指令&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="335" x="366" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="validate" parent="ue" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#17263a;strokeColor=#364e69;align=left;verticalAlign=middle;spacingLeft=19;fontFamily=Microsoft YaHei;" value="&lt;b&gt;&lt;font color=&quot;#f4f7fe&quot; style=&quot;font-size:25px&quot;&gt;计划校验&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#b2c2d9&quot; style=&quot;font-size:17px&quot;&gt;动作白名单 · 目标验证 · 请求去重&lt;/font&gt;" vertex="1">
+          <mxGeometry height="101" width="335" x="366" y="292" as="geometry" />
+        </mxCell>
+        <mxCell id="npc" parent="ue" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#17263a;strokeColor=#364e69;align=left;verticalAlign=middle;spacingLeft=19;fontFamily=Microsoft YaHei;" value="&lt;b&gt;&lt;font color=&quot;#f4f7fe&quot; style=&quot;font-size:25px&quot;&gt;NPC 动作执行&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#b2c2d9&quot; style=&quot;font-size:17px&quot;&gt;动作队列 · 寻路 · 游戏能力&lt;/font&gt;" vertex="1">
+          <mxGeometry height="102" width="335" x="366" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="reply" parent="ue" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#211e34;strokeColor=#5a4f76;align=left;verticalAlign=middle;spacingLeft=19;fontFamily=Microsoft YaHei;" value="&lt;b&gt;&lt;font color=&quot;#cdb5ff&quot; style=&quot;font-size:25px&quot;&gt;反馈文字&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#b2c2d9&quot; style=&quot;font-size:17px&quot;&gt;动作确认或目标澄清&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="260" x="33" y="299" as="geometry" />
+        </mxCell>
+        <mxCell id="play" parent="ue" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#211e34;strokeColor=#5a4f76;align=left;verticalAlign=middle;spacingLeft=19;fontFamily=Microsoft YaHei;" value="&lt;b&gt;&lt;font color=&quot;#cdb5ff&quot; style=&quot;font-size:25px&quot;&gt;UE 音频播放&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#b2c2d9&quot; style=&quot;font-size:17px&quot;&gt;接收并播放 WAV&lt;/font&gt;" vertex="1">
+          <mxGeometry height="92" width="260" x="33" y="464" as="geometry" />
+        </mxCell>
+        <mxCell id="npc-examples" parent="ue" style="text;html=1;align=left;verticalAlign=top;spacing=0;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;" value="&lt;font color=&quot;#91a9c6&quot; style=&quot;font-size: 17px;&quot;&gt;跟随 · 驻守 · 送弹 · 准星投手雷&lt;/font&gt;" vertex="1">
+          <mxGeometry height="29" width="220" x="390" y="577" as="geometry" />
+        </mxCell>
+        <mxCell id="player" parent="pc" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#17263a;strokeColor=#364e69;align=left;verticalAlign=middle;spacingLeft=19;fontFamily=Microsoft YaHei;" value="&lt;b&gt;&lt;font color=&quot;#f4f7fe&quot; style=&quot;font-size:25px&quot;&gt;玩家语音&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#b2c2d9&quot; style=&quot;font-size:17px&quot;&gt;按住 V 说出指令&lt;/font&gt;" vertex="1">
+          <mxGeometry height="87" width="276" x="30" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="whisper" parent="pc" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#17263a;strokeColor=#364e69;align=left;verticalAlign=middle;spacingLeft=19;fontFamily=Microsoft YaHei;" value="&lt;b&gt;&lt;font color=&quot;#f4f7fe&quot; style=&quot;font-size:25px&quot;&gt;Whisper&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#b2c2d9&quot; style=&quot;font-size:17px&quot;&gt;本机识别服务 · 8178&lt;/font&gt;" vertex="1">
+          <mxGeometry height="92" width="276" x="30" y="233" as="geometry" />
+        </mxCell>
+        <mxCell id="tts" parent="pc" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#281f3b;strokeColor=#624f83;align=left;verticalAlign=middle;spacingLeft=19;fontFamily=Microsoft YaHei;" value="&lt;b&gt;&lt;font color=&quot;#cdb5ff&quot; style=&quot;font-size:25px&quot;&gt;普通话语音合成&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#b2c2d9&quot; style=&quot;font-size:17px&quot;&gt;MeloTTS · sherpa-onnx · 8179&lt;/font&gt;" vertex="1">
+          <mxGeometry height="102" width="276" x="30" y="361" as="geometry" />
+        </mxCell>
+        <mxCell id="cloud" parent="1" style="rounded=1;arcSize=7;fillColor=#101f2e;strokeColor=#326982;html=1;container=1;recursiveResize=0;" value="" vertex="1">
+          <mxGeometry height="359" width="294" x="1218" y="257" as="geometry" />
+        </mxCell>
+        <mxCell id="cloud-title" parent="cloud" style="text;html=1;align=left;verticalAlign=top;spacing=0;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;" value="&lt;b&gt;&lt;font color=&quot;#70dbfa&quot; style=&quot;font-size:20px&quot;&gt;云端 API&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="32" width="88" x="25" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="deepseek" parent="cloud" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#183448;strokeColor=#478da7;align=left;verticalAlign=top;spacingTop=17;container=1;recursiveResize=0;spacingLeft=19;fontFamily=Microsoft YaHei;" value="&lt;b&gt;&lt;font color=&quot;#70dbfa&quot; style=&quot;font-size:33px&quot;&gt;DeepSeek&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#b2c2d9&quot; style=&quot;font-size:17px&quot;&gt;结合游戏状态规划任务&lt;/font&gt;" vertex="1">
+          <mxGeometry height="238" width="242" x="32" y="67" as="geometry" />
+        </mxCell>
+        <mxCell id="ds-input" parent="deepseek" style="text;html=1;align=left;verticalAlign=top;spacing=0;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;" value="&lt;font color=&quot;#b2c2d9&quot; style=&quot;font-size:16px&quot;&gt;输入：指令、世界上下文&lt;/font&gt;" vertex="1">
+          <mxGeometry height="28" width="184" x="20" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="ds-output" parent="deepseek" style="text;html=1;align=left;verticalAlign=top;spacing=0;strokeColor=none;fillColor=none;fontFamily=Microsoft YaHei;" value="&lt;font color=&quot;#b2c2d9&quot; style=&quot;font-size:16px&quot;&gt;输出：submit_plan&lt;/font&gt;" vertex="1">
+          <mxGeometry height="28" width="149" x="20" y="154" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="player" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#819fc2;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="whisper">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="whisper" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#819fc2;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.49;" target="input">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="399" y="440" />
+              <mxPoint x="399" y="338" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="input" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#819fc2;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.49;entryX=0;entryY=0.49;" target="rules">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="rules" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#f4c881;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="validate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="rules" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#70dbfa;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.57;entryX=0;entryY=0.21;" target="deepseek">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1180" y="345" />
+              <mxPoint x="1180" y="374" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="deepseek" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#70dbfa;strokeWidth=2;endArrow=block;endFill=1;exitX=0;exitY=0.97;entryX=1;entryY=0.435;" target="validate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="validate" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#819fc2;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="npc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="validate" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#cdb5ff;strokeWidth=2;endArrow=block;endFill=1;exitX=0;exitY=0.495;entryX=1;entryY=0.478;" target="reply">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="reply" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#cdb5ff;strokeWidth=2;endArrow=block;endFill=1;exitX=0;exitY=0.478;entryX=1;entryY=0.372;" target="tts">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="tts" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#cdb5ff;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0;entryY=0.5;" target="play">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="220" y="728" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="audio-label" parent="1" style="rounded=1;arcSize=40;fillColor=#0f1928;strokeColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;" value="&lt;font color=&quot;#91a9c6&quot; style=&quot;font-size:16px&quot;&gt;录音&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="54" x="225" y="357" as="geometry" />
+        </mxCell>
+        <mxCell id="transcript-label" parent="1" style="rounded=1;arcSize=40;fillColor=#0f1928;strokeColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;" value="&lt;font color=&quot;#b2c2d9&quot; style=&quot;font-size:16px&quot;&gt;转写文本&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="86" x="356" y="376" as="geometry" />
+        </mxCell>
+        <mxCell id="fast-label" parent="1" style="rounded=1;arcSize=40;fillColor=#0f1928;strokeColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;" value="&lt;font color=&quot;#f4c881&quot; style=&quot;font-size:16px&quot;&gt;命中 · 本地生成计划&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="163" x="876.5" y="431" as="geometry" />
+        </mxCell>
+        <mxCell id="miss-label" parent="1" style="rounded=1;arcSize=40;fillColor=#0f1928;strokeColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;" value="&lt;font color=&quot;#70dbfa&quot; style=&quot;font-size:16px&quot;&gt;未命中&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="70" x="1144" y="305" as="geometry" />
+        </mxCell>
+        <mxCell id="plan-label" parent="1" style="rounded=1;arcSize=40;fillColor=#0f1928;strokeColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;" value="&lt;font color=&quot;#70dbfa&quot; style=&quot;font-size:16px&quot;&gt;动作计划&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="86" x="1142" y="516" as="geometry" />
+        </mxCell>
+        <mxCell id="verified-label" parent="1" style="rounded=1;arcSize=40;fillColor=#0f1928;strokeColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;" value="&lt;font color=&quot;#b2c2d9&quot; style=&quot;font-size:16px&quot;&gt;校验通过&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="86" x="915" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="reply-label" parent="1" style="rounded=1;arcSize=40;fillColor=#0f1928;strokeColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;" value="&lt;font color=&quot;#cdb5ff&quot; style=&quot;font-size:16px&quot;&gt;文字&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="54" x="381" y="522" as="geometry" />
+        </mxCell>
+        <mxCell id="wav-label" parent="1" style="rounded=1;arcSize=40;fillColor=#0f1928;strokeColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;" value="&lt;font color=&quot;#cdb5ff&quot; style=&quot;font-size:16px&quot;&gt;WAV&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="58" x="366" y="690" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

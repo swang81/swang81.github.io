@@ -10,6 +10,26 @@ title: Technical Projects
 
 # AI 与游戏系统
 
+## FPSAlly — DeepSeek 驱动的 UE5 语音战术伙伴
+{: #fpsally-zh}
+
+**UE5 Lyra · C++ · Game Feature · DeepSeek API · Whisper · MeloTTS**
+
+在 Lyra 对局里，对 NPC 队友说「去一号点守五秒，然后回来」，它就会前往据点、驻守五秒，再回到你身边。你也可以叫它跟随、送弹药，或让它向准星指向的位置投掷。
+
+- **从语音到计划**：本地 Whisper 将普通话指令转成文本。对于复合指令，DeepSeek 根据指令、玩家和据点等游戏信息，以及 NPC 可用的动作，通过 `submit_plan` 提交有序的动作和参数。常用短指令由 C++ 规则直接生成计划。
+- **从计划到游戏动作**：UE5 检查每一步的动作类型和目标 ID，按请求 ID 拦截重复提交，再通过动作队列驱动 NPC 依次执行。MeloTTS 通过 sherpa-onnx 在本机合成简短的普通话回复，由 UE5 播放。
+- **实机流程验证**：使用编辑器内运行（PIE）的自动化测试，验证重复计划拦截、弹药补满，以及玩家在语音转写期间转头时，NPC 仍使用下令时保存的准星位置。
+
+<iframe title="FPSAlly 语音战术伙伴实机演示" src="https://player.bilibili.com/player.html?isOutside=true&amp;aid=117892305787442&amp;bvid=BV1RHmgzRErV&amp;cid=45008159404&amp;p=1&amp;autoplay=0" loading="lazy" allowfullscreen></iframe>
+
+<figure>
+  <a href="/images/prEngine/fpsally-architecture.webp">
+    <img src="/images/prEngine/fpsally-architecture.webp" width="1560" height="920" alt="FPSAlly 系统架构图：本地 Whisper 转写语音，常用指令由本地规则处理，其余指令交给 DeepSeek 规划。UE5 校验并执行计划，MeloTTS 合成语音反馈。" loading="lazy" decoding="async">
+  </a>
+  <figcaption>FPSAlly 模块部署图 · <a href="/images/prEngine/fpsally-architecture.drawio" download>下载可编辑的 draw.io 源文件</a></figcaption>
+</figure>
+
 ## LLMBehaviorLab — DeepSeek + UE5 AI Agent 控制
 {: #llmbehaviorlab-zh}
 
@@ -183,6 +203,26 @@ title: Technical Projects
 <div class="lang-en" markdown="1">
 
 # AI & Gameplay Systems
+
+## FPSAlly — A Voice-Controlled UE5 Teammate Powered by DeepSeek
+{: #fpsally-en}
+
+**UE5 Lyra · C++ · Game Feature · DeepSeek API · Whisper · MeloTTS**
+
+In a Lyra match, tell your NPC teammate in Mandarin to “go to point one, hold it for five seconds, then come back.” The teammate moves to the point, holds it, and returns to you. You can also ask it to follow you, resupply your ammo, or throw at the spot under your crosshair.
+
+- **From speech to an action plan.** Whisper transcribes Mandarin locally. For multi-step commands, DeepSeek uses the transcript, in-game context such as players and control points, and the NPC’s available actions to submit an ordered plan with parameters through `submit_plan`. C++ rules handle common short commands.
+- **From plan to gameplay.** UE5 validates each action type and target ID, rejects duplicates by request ID, and queues the actions for the NPC to execute in order. MeloTTS runs locally through sherpa-onnx to synthesize a short Mandarin reply, which UE5 plays back.
+- **Automated gameplay checks.** Play In Editor (PIE) tests cover duplicate-plan rejection, ammo refills, and correct targeting when the player looks away while speech transcription is in progress. The NPC uses the aim point captured when the command was issued.
+
+<iframe title="FPSAlly voice-controlled teammate gameplay demo" src="https://player.bilibili.com/player.html?isOutside=true&amp;aid=117892305787442&amp;bvid=BV1RHmgzRErV&amp;cid=45008159404&amp;p=1&amp;autoplay=0" loading="lazy" allowfullscreen></iframe>
+
+<figure>
+  <a href="/images/prEngine/fpsally-architecture-en.webp">
+    <img src="/images/prEngine/fpsally-architecture-en.webp" width="1560" height="920" alt="FPSAlly architecture. Local Whisper transcribes speech. Local rules handle common commands and DeepSeek plans the others. UE5 validates and executes the plan, and MeloTTS synthesizes spoken feedback." loading="lazy" decoding="async">
+  </a>
+  <figcaption>FPSAlly deployment diagram · <a href="/images/prEngine/fpsally-architecture-en.drawio" download>Download the editable draw.io file</a></figcaption>
+</figure>
 
 ## LLMBehaviorLab — AI Agent Control with DeepSeek and UE5
 {: #llmbehaviorlab-en}
